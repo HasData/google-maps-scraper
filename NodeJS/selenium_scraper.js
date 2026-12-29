@@ -1,5 +1,4 @@
 const { Builder, By, Key, until } = require('selenium-webdriver');
-require('chromedriver');
 const fs = require('fs');
 
 (async function() {
@@ -10,8 +9,8 @@ const fs = require('fs');
   let driver = await new Builder().forBrowser('chrome').build();
 
   try {
-    await driver.get("https://www.google.com/maps");
-    const searchBox = await driver.wait(until.elementLocated(By.id("searchboxinput")), 10000);
+    await driver.get("https://www.google.com/maps?hl=en");
+    const searchBox = await driver.wait(until.elementLocated(By.name("q")), 10000);
     await searchBox.sendKeys(query, Key.RETURN);
     await driver.sleep(5000);
     const feed = await driver.wait(until.elementLocated(By.css('div[role="feed"]')), 10000);

@@ -13,10 +13,10 @@ scroll_pause = 2
 options = Options()
 driver = webdriver.Chrome(options=options)
 
-driver.get("https://www.google.com/maps")
+driver.get("https://www.google.com/maps?hl=en")
 time.sleep(5)
 
-search = driver.find_element(By.ID, "searchboxinput")
+search = driver.find_element(By.NAME, "q")
 search.send_keys(query)
 search.send_keys(Keys.ENTER)
 time.sleep(5)

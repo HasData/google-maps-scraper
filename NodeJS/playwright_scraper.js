@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { chromium } = require('playwright-extra');
-const StealthPlugin = require('playwright-extra-plugin-stealth');
+const StealthPlugin = require('puppeteer-extra-plugin-stealth');
 const path = require('path');
 const createCsvWriter = require('csv-writer').createObjectCsvWriter;
 
@@ -16,11 +16,11 @@ const scrollPause = 2000;
   const page = await context.newPage();
 
   // Open Google Maps
-  await page.goto('https://www.google.com/maps', { waitUntil: 'domcontentloaded' });
+  await page.goto('https://www.google.com/maps?hl=en', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(5000);
 
   // Enter search query
-  await page.fill('#searchboxinput', query);
+  await page.fill('input[name="q"]', query);
   await page.keyboard.press('Enter');
   await page.waitForTimeout(5000);
 

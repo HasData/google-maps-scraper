@@ -32,7 +32,7 @@ in both **Python** and **Node.js**. Each method includes clean and minimal code 
 Install required packages:
 
 ```bash
-pip install selenium pandas playwright playwright-stealth
+pip install selenium pandas playwright playwright-stealth requests
 playwright install
 ```
 
@@ -43,10 +43,11 @@ The second line downloads the browsers Playwright drives.
 Install required packages:
 
 ```bash
-npm install selenium-webdriver playwright playwright-extra playwright-extra-plugin-stealth axios
+npm install selenium-webdriver playwright playwright-extra puppeteer-extra-plugin-stealth csv-writer json2csv axios
+npx playwright install chromium
 ```
 
-The API examples need only `axios` from that list.
+The API examples need only `axios` and `json2csv` from that list.
 
 ## Project Structure
 
@@ -55,15 +56,17 @@ The two folders mirror each other, one script per method.
 ```
 google-maps-scraper/
 │
-├── python/
+├── Python/
 │   ├── selenium_scraper.py
 │   ├── playwright_scraper.py
 │   ├── hasdata_api_scraper.py
+│   ├── hasdata_reviews_scraper.py
 │
-├── nodejs/
+├── NodeJS/
 │   ├── selenium_scraper.js
 │   ├── playwright_scraper.js
 │   ├── hasdata_api_scraper.js
+│   ├── hasdata_reviews_scraper.js
 │
 └── README.md
 ```
@@ -143,6 +146,6 @@ These examples are for **educational purposes** only. Learn more about [the lega
 
 * [How to Scrape Google Maps Data Using Python](https://hasdata.com/blog/how-to-scrape-google-maps?utm_source=github&utm_medium=syndication&utm_campaign=how-to-scrape-google-maps&utm_content=google-maps-scraper-readme), the tutorial the listing scrapers follow
 * [How to Scrape Google Maps Reviews](https://hasdata.com/blog/scrape-google-maps-reviews?utm_source=github&utm_medium=syndication&utm_campaign=how-to-scrape-google-maps&utm_content=google-maps-scraper-readme), the tutorial behind the reviews feed script
-* [Join the community on Discord](https://discord.com/invite/QeuPtWpkAt)
+* [Join the community on Discord](https://hasdata.com/join-discord)
 
 * [Star this repo if helpful ⭐](#)

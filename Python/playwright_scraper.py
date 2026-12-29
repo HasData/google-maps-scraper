@@ -17,11 +17,11 @@ with sync_playwright() as p:
     Stealth().apply_stealth_sync(page)
 
     # Open Google Maps
-    page.goto("https://www.google.com/maps")
+    page.goto("https://www.google.com/maps?hl=en")
     time.sleep(5)
 
     # Search input and enter query
-    search = page.locator("#searchboxinput")
+    search = page.locator('input[name="q"]')
     search.fill(query)
     search.press("Enter")
     time.sleep(5)
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     # Scroll the results feed
     scrollable = page.locator('div[role="feed"]')
     for _ in range(max_scrolls):
-        page.evaluate('(el) => el.scrollTop = el.scrollHeight', scrollable)
+        scrollable.evaluate('(el) => el.scrollTop = el.scrollHeight')
         time.sleep(scroll_pause)
 
     # Get all result cards
