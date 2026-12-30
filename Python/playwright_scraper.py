@@ -72,9 +72,9 @@ with sync_playwright() as p:
                 reviews = match.group(1).replace(",", "")
 
         # Category
-        category_el = card.locator('div.W4Efsd > span').first
-        if category_el:
-            category = category_el.inner_text()
+        category_el = card.locator('div.W4Efsd > span')
+        if category_el.count() > 0:
+            category = category_el.nth(0).inner_text()
 
         # Services
         services_el = card.locator('div.ah5Ghc > span')

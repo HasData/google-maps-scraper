@@ -5,13 +5,14 @@ import pandas as pd
 api_key = 'YOUR-API-KEY'
 query = 'Pizza'
 
-url = f"https://api.hasdata.com/scrape/google-maps/search?q={query}"
+url = "https://api.hasdata.com/scrape/google-maps/search"
 headers = {
     'Content-Type': 'application/json',
     'x-api-key': api_key
 }
 
-response = requests.get(url, headers=headers)
+response = requests.get(url, params={"q": query}, headers=headers, timeout=60)
+response.raise_for_status()
 data = response.json()
 
 with open('output.json', 'w', encoding='utf-8') as f:

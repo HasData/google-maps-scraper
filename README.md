@@ -71,7 +71,7 @@ google-maps-scraper/
 └── README.md
 ```
 
-Each script scrapes the same fields, business name, rating, review count, category, services, image, and detail URL. Output is saved in both `.json` and `.csv`.
+The Selenium and Playwright scripts scrape the same card fields, business name, rating, review count, category, services, image, and detail URL, and save them to CSV (`maps_data.csv`, `maps_data_playwright.csv`). The Services column often comes out empty, since Google Maps no longer shows service options on most list cards. `hasdata_api_scraper` saves the full API response to `output.json` and a flat `output.csv` with title, address, phone, website, rating, reviews, type, price and coordinates. `hasdata_reviews_scraper` writes `reviews.csv`.
 
 ## Scraper Examples
 
@@ -81,13 +81,12 @@ Three routes to the same listings, pick by how defended your volume is.
 
 Classic Google Maps scraping using Selenium with visible browser.
 
-| Parameter      | Description              | Example                |
-| -------------- | ------------------------ | ---------------------- |
-| `query`        | Search query             | `"pizza in New York"`  |
-| `max_scrolls`  | Number of scroll cycles  | `10`                   |
-| `scroll_pause` | Pause between scrolls    | `2` seconds            |
-| `max_scrolls`  | Scroll repetitions       | `10`                   |
-| `output_file`  | Output CSV/JSON filename | `"maps_data.csv/json"` |
+| Parameter      | Description              | Example                      |
+| -------------- | ------------------------ | ---------------------------- |
+| `query`        | Search query             | `"restaurants in New York"`  |
+| `max_scrolls`  | Number of scroll cycles  | `10`                         |
+| `scroll_pause` | Pause between scrolls    | `2` seconds                  |
+| Output file    | Output CSV filename      | `"maps_data.csv"`            |
 
 Selenium is the baseline, it breaks first when Maps changes markup.
 
@@ -95,13 +94,13 @@ Selenium is the baseline, it breaks first when Maps changes markup.
 
 Runs headless or headful with stealth mode to avoid detection.
 
-| Parameter     | Description              | Example                    |
-| ------------- | ------------------------ | -------------------------- |
-| `query`       | Search query             | `"restaurants in Chicago"` |
-| `headless`    | Headless mode or not     | `True`                     |
-| `scroll_pause`| Pause between scrolls    | `2` seconds                |
-| `max_scrolls` | Scroll repetitions       | `10`                       |
-| `output_file` | Output CSV/JSON filename | `"output.csv"`             |
+| Parameter     | Description              | Example                      |
+| ------------- | ------------------------ | ---------------------------- |
+| `query`       | Search query             | `"restaurants in New York"`  |
+| `headless`    | Headless mode or not     | `False` (visible browser)    |
+| `scroll_pause`| Pause between scrolls    | `2` seconds                  |
+| `max_scrolls` | Scroll repetitions       | `10`                         |
+| Output file   | Output CSV filename      | `"maps_data_playwright.csv"` |
 
 Stealth keeps the scroll loop alive noticeably longer than the default profile.
 
@@ -111,9 +110,9 @@ Use the Google Maps scraping API by HasData, no browser automation needed.
 
 | Parameter      | Description                   | Example                        |
 | -------------- | ----------------------------- | ------------------------------ |
-| `api_key`      | Your HasData API key          | `"your-key"`                   |
-| `query`        | Search query                  | `"bars near San Francisco"`    |
-| `output_file`  | Output file                   | `"results.json / results.csv"` |
+| `api_key`      | Your HasData API key          | `'YOUR-API-KEY'`               |
+| `query`        | Search query                  | `'Pizza'`                      |
+| Output files   | Full response / flat table    | `"output.json" / "output.csv"` |
 
 One request returns parsed listings, so there are no selectors to maintain.
 
@@ -123,9 +122,9 @@ One request returns parsed listings, so there are no selectors to maintain.
 
 | Parameter      | Description                   | Example                        |
 | -------------- | ----------------------------- | ------------------------------ |
-| `api_key`      | Your HasData API key          | `"your-key"`                   |
-| `query`        | Search query for the place    | `"coffee shop, Austin, TX"`    |
-| `output_file`  | Output CSV file               | `"reviews.csv"`                |
+| `API_KEY`      | Your HasData API key          | `"YOUR-API-KEY"`               |
+| `QUERY`        | Search query for the place    | `"coffee shop, Austin, TX"`    |
+| `OUTPUT_FILE`  | Output CSV file               | `"reviews.csv"`                |
 
 The listing scrapers above capture the review count, this one captures the reviews themselves.
 

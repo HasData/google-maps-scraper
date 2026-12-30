@@ -15,8 +15,8 @@ HEADERS = {"Content-Type": "application/json", "x-api-key": API_KEY}
 
 
 def find_place(query):
-    url = f"https://api.hasdata.com/scrape/google-maps/search?q={query}"
-    response = requests.get(url, headers=HEADERS, timeout=60)
+    url = "https://api.hasdata.com/scrape/google-maps/search"
+    response = requests.get(url, params={"q": query}, headers=HEADERS, timeout=60)
     response.raise_for_status()
     results = response.json().get("localResults", [])
     return results[0] if results else None

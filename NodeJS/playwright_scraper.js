@@ -60,6 +60,12 @@ const scrollPause = 2000;
     });
   }
 
+  if (data.length === 0) {
+    console.log('No results found, nothing to save.');
+    await browser.close();
+    return;
+  }
+
   // Save to CSV
   const csvWriter = createCsvWriter({
     path: path.join(__dirname, 'maps_data_playwright.csv'),
